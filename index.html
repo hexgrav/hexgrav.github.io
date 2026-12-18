@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HexGrav — Fundador da HexCorp</title>
+<meta name="description" content="HexGrav — fundador da HexCorp. Pentest e auditoria de segurança autorizada, agentes de IA e ferramentas open source: HEXP, kore-skills e VibeHunt.">
+<meta name="theme-color" content="#0f2027">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2027'/%3E%3Cpolygon points='32,7 54,20 54,44 32,57 10,44 10,20' fill='none' stroke='%2300c6ff' stroke-width='4'/%3E%3Cpath d='M22 33 l7 7 l14 -16' fill='none' stroke='%23e6edf3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f2027; --panel:#101a24; --panel2:#12222c;
+  --line:#1b3a49; --line2:#2c5364; --cyan:#00c6ff; --cyan2:#7dd3fc; --cyan3:#2c9fc4;
+  --text:#e6edf3; --muted:#9fb3c2; --dim:#6f8ea6;
+  --mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); font-family:var(--sans); line-height:1.6;
+  background:
+    radial-gradient(1100px 520px at 50% -160px, rgba(0,198,255,.16), transparent 60%),
+    linear-gradient(160deg, #0b1220 0%, #0f2027 45%, #12303f 100%);
+  background-attachment:fixed; min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16z M28 96l28-16V48' fill='none' stroke='%231b4b5f' stroke-width='1' opacity='.45'/%3E%3C/svg%3E");
+}
+.wrap{position:relative; z-index:1; max-width:1020px; margin:0 auto; padding:0 22px}
+a{color:var(--cyan2); text-decoration:none}
+a:hover{color:#fff}
+
+nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; font-family:var(--mono); font-size:14px}
+.brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; letter-spacing:.5px}
+.brand svg{width:26px; height:26px}
+.navlinks{display:flex; gap:20px; flex-wrap:wrap}
+.navlinks a{color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+
+.hero{display:flex; align-items:center; gap:34px; padding:46px 0 30px; flex-wrap:wrap}
+.avatar{
+  width:148px; height:148px; border-radius:50%; object-fit:cover; flex:none;
+  border:2px solid rgba(0,198,255,.7); box-shadow:0 0 0 6px rgba(0,198,255,.08), 0 0 46px rgba(0,198,255,.35);
+  animation:pulse 4.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(0,198,255,.08),0 0 40px rgba(0,198,255,.28)}50%{box-shadow:0 0 0 6px rgba(0,198,255,.12),0 0 62px rgba(0,198,255,.48)}}
+.hero-txt{flex:1; min-width:280px}
+.kicker{font-family:var(--mono); font-size:13px; color:var(--cyan2); letter-spacing:1.6px; text-transform:uppercase; margin:0 0 8px}
+h1{
+  font-family:var(--mono); font-size:clamp(36px,6vw,58px); line-height:1.05; margin:0 0 12px; font-weight:800;
+  background:linear-gradient(90deg,#ffffff 0%,#7dd3fc 45%,#00c6ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.tagline{margin:0 0 22px; color:var(--muted); font-size:17px; max-width:56ch}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px}
+.chip{
+  font-family:var(--mono); font-size:12.5px; padding:5px 11px; border-radius:999px;
+  border:1px solid rgba(0,198,255,.35); background:rgba(0,198,255,.07); color:var(--cyan2);
+}
+.cta{display:flex; gap:12px; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:12px;
+  font-family:var(--mono); font-size:14px; font-weight:700; border:1px solid transparent; transition:.18s;
+}
+.btn-primary{background:linear-gradient(90deg,#00c6ff,#2c9fc4); color:#04222e}
+.btn-primary:hover{color:#04222e; filter:brightness(1.1)}
+.btn-ghost{border-color:rgba(0,198,255,.5); color:var(--cyan2); background:rgba(13,17,23,.4)}
+.btn-ghost:hover{background:rgba(0,198,255,.1); color:#fff}
+
+.section{padding:30px 0}
+.section h2{font-family:var(--mono); font-size:22px; margin:0 0 6px; color:#fff}
+.section .sub{color:var(--dim); font-size:14px; margin:0 0 20px}
+.rule{height:2px; border:0; margin:34px 0 0; background:linear-gradient(90deg,#0f2027,#2c5364,#00c6ff); border-radius:2px}
+
+.terminal{margin-top:8px; border-radius:18px 18px 0 0; overflow:hidden; border:1px solid var(--line); border-bottom:0; background:#0d1117}
+.terminal img{display:block; width:100%; height:auto}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+.card{
+  display:flex; flex-direction:column; gap:10px; padding:22px 22px 20px; border-radius:18px; position:relative; overflow:hidden;
+  background:linear-gradient(150deg,#0b1220 0%,#0f2027 55%,#123244 100%);
+  border:1px solid var(--line); transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.card::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:2px;
+  background:linear-gradient(90deg,#14323f,#2c5364,#00c6ff); opacity:.8;
+}
+.card:hover{transform:translateY(-3px); border-color:rgba(0,198,255,.55); box-shadow:0 12px 40px rgba(0,198,255,.12)}
+.card .top{display:flex; align-items:center; gap:12px}
+.card .ico{width:46px; height:46px; flex:none; border-radius:12px; display:grid; place-items:center; background:#0d1117; border:1.5px solid rgba(0,198,255,.6)}
+.card .ico svg{width:28px; height:28px}
+.card h3{margin:0; font-family:var(--mono); font-size:19px; color:#fff}
+.card .ver{font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--cyan2); border:1px solid rgba(0,198,255,.45); background:rgba(0,198,255,.08); border-radius:999px; padding:2px 9px; margin-left:auto; white-space:nowrap}
+.card p{margin:0; color:var(--muted); font-size:14.5px; flex:1}
+.card .tags{font-family:var(--mono); font-size:12px; color:var(--cyan2); letter-spacing:.3px}
+.card .go{font-family:var(--mono); font-size:13px; color:var(--dim)}
+.card:hover .go{color:var(--cyan)}
+
+.about{
+  display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:stretch;
+}
+.about .box{padding:22px; border-radius:18px; background:rgba(16,26,36,.75); border:1px solid var(--line)}
+.about h3{margin:0 0 8px; font-family:var(--mono); font-size:16px; color:#fff}
+.about p{margin:0 0 10px; color:var(--muted); font-size:14.5px}
+.about p:last-child{margin-bottom:0}
+.about ul{margin:0; padding:0; list-style:none; display:grid; gap:9px}
+.about li{display:flex; gap:10px; align-items:baseline; font-size:14.5px; color:var(--muted)}
+.about li b{font-family:var(--mono); color:#fff; font-size:13.5px; white-space:nowrap}
+.about li span{color:var(--cyan3)}
+
+.flow{display:flex; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; margin-top:14px}
+.flow span{padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:#0d1117; color:var(--dim)}
+.flow span b{color:var(--cyan2); font-weight:700}
+
+footer{margin-top:36px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--dim); font-family:var(--mono); font-size:12.5px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media (max-width:760px){ .about{grid-template-columns:1fr} .hero{padding-top:26px} nav{flex-direction:column; align-items:flex-start} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a class="brand" href="#top" aria-label="HexGrav — início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,5 55,18 55,46 32,59 9,46 9,18" fill="#0d1117" stroke="#00c6ff" stroke-width="4"/><path d="M21 33 l7 7 l15 -17" fill="none" stroke="#e6edf3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      HexGrav
+    </a>
+    <div class="navlinks">
+      <a href="#projetos">Projetos</a>
+      <a href="#hexcorp">HexCorp</a>
+      <a href="https://github.com/hexgrav" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/hexgrav/hexgrav" target="_blank" rel="noopener">Perfil ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <img class="avatar" src="assets/avatar-460.png" width="148" height="148" alt="Avatar do HexGrav — hexágono com escudo e check">
+    <div class="hero-txt">
+      <p class="kicker">Fundador da HexCorp</p>
+      <h1>HexGrav</h1>
+      <p class="tagline">Pentest e auditoria de segurança autorizada, agentes de IA e ferramentas open source para quem constrói.</p>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">JavaScript / TypeScript</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">PowerShell</span>
+        <span class="chip">OpenCode</span>
+        <span class="chip">MIT</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/hexgrav" target="_blank" rel="noopener">github.com/hexgrav</a>
+        <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" aria-label="Terminal">
+    <div class="terminal">
+      <img src="assets/terminal.svg" alt="Terminal animado do HexGrav — $ whoami: HexGrav, fundador da HexCorp" width="900" height="260">
+    </div>
+    <hr class="rule">
+  </section>
+
+  <section class="section" id="projetos">
+    <h2>Projetos</h2>
+    <p class="sub">Ferramentas publicadas em github.com/hexgrav</p>
+    <div class="grid">
+
+      <a class="card" href="https://github.com/hexgrav/hexp" target="_blank" rel="noopener">
+        <div class="top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3l11 5v9c0 6-5 10-11 12C10 27 5 23 5 17V8z" fill="none" stroke="#00c6ff" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.5 16.5l4 4 7-8" fill="none" stroke="#e6edf3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>HEXP</h3>
+          <span class="ver">v1.0.0</span>
+        </div>
+        <p>Agente/prompt universal de pentest e auditoria de segurança autorizada — web, API, app, infra, CI/CD e cloud — para qualquer LLM.</p>
+        <span class="tags">MIT · 36+ módulos · relatório + prompt de correção</span>
+        <span class="go">github.com/hexgrav/hexp →</span>
+      </a>
+
+      <a class="card" href="https://github.com/hexgrav/SKT" target="_blank" rel="noopener">
+        <div class="top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><polygon points="16,2 29,9 16,16 3,9" fill="#00c6ff" fill-opacity=".25" stroke="#00c6ff" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,11 29,18 16,25 3,18" fill="none" stroke="#2c9fc4" stroke-width="1.8" stroke-linejoin="round"/><polygon points="16,17 29,24 16,31 3,24" fill="none" stroke="#2c9fc4" stroke-width="1.8" stroke-linejoin="round" opacity=".55"/></svg></span>
+          <h3>kore-skills</h3>
+          <span class="ver">v1.0.0</span>
+        </div>
+        <p>Biblioteca de skills para o OpenCode: 1001 skills, 60 packs e 60 agentes com carregamento seletivo — só entra no contexto o que estiver ativo.</p>
+        <span class="tags">MIT · 1 comando · 1 agente por domínio</span>
+        <span class="go">github.com/hexgrav/SKT →</span>
+      </a>
+
+      <a class="card" href="https://github.com/hexgrav/vibehunt" target="_blank" rel="noopener">
+        <div class="top">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#2c7f9e" stroke-width="1.8"/><circle cx="16" cy="16" r="7" fill="none" stroke="#00c6ff" stroke-width="1.8"/><path d="M16 16L27 16A11 11 0 0 1 21.5 25.5z" fill="#00c6ff" fill-opacity=".4"/><circle cx="16" cy="16" r="1.8" fill="#e6edf3"/></svg></span>
+          <h3>VibeHunt</h3>
+          <span class="ver">fork</span>
+        </div>
+        <p>Auditor black-box não destrutivo para apps web gerados por IA. Fork de Drakkiosauro/vibehunt com hardening: guards de SSRF, redirects seguros, limites de streaming e sanitização de saída.</p>
+        <span class="tags">MIT · Python · Supabase / Firebase</span>
+        <span class="go">github.com/hexgrav/vibehunt →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="section" id="hexcorp">
+    <h2>HexCorp</h2>
+    <p class="sub">A marca por trás das ferramentas</p>
+    <div class="about">
+      <div class="box">
+        <h3>O que eu construo</h3>
+        <p>A <b>HexCorp</b> é a marca por trás das minhas ferramentas de segurança e automação — do <b>HEXP</b>, que transforma pentest autorizado em evidência, risco e plano de correção, ao <b>kore-skills</b>, que organiza skills e agentes para o OpenCode.</p>
+        <p>Software aberto (MIT), documentado e verificável — publicado em <a href="https://github.com/hexgrav" target="_blank" rel="noopener">github.com/hexgrav</a>.</p>
+      </div>
+      <div class="box">
+        <h3>Stack do dia a dia</h3>
+        <ul>
+          <li><b>Segurança</b> <span>pentest e auditoria autorizada · web, API, app, infra, cloud</span></li>
+          <li><b>Agentes</b> <span>HEXP para qualquer LLM · skills e packs no OpenCode</span></li>
+          <li><b>Automação</b> <span>scripts PowerShell · CLIs · rotinas e integrações</span></li>
+        </ul>
+        <div class="flow">
+          <span><b>Python</b></span><span><b>Node.js</b></span><span><b>TypeScript</b></span><span><b>PowerShell</b></span><span><b>Linux</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>HexGrav · Fundador da HexCorp</span>
+    <span><a href="https://github.com/hexgrav/hexgrav" target="_blank" rel="noopener">github.com/hexgrav/hexgrav</a> · <a href="https://github.com/hexgrav" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
